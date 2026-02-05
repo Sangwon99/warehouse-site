@@ -1,392 +1,345 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>창고 소개 | 5개 지점</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물류 창고 안내</title>
 
-  <style>
-  :root{
-    /* DHL Brand */
-    --dhl-yellow:#FFD200;
-    --dhl-red:#D40511;
+<style>
+/* ===== DHL 컬러 ===== */
+:root{
+  --yellow:#FFD200;
+  --red:#D40511;
+  --dark:#1a1a1a;
+  --gray:#666;
+  --bg:#fffdf5;
+}
 
-    /* New Light Theme (logo-friendly) */
-    --bg0:#FFF7DA;        /* 따뜻한 옐로우 톤 배경 */
-    --bg1:#FFFDF4;        /* 오프화이트 */
-    --surface:#FFFFFF;    /* 카드/패널 */
-    --surface2:#FFF6CC;   /* 섹션 하이라이트(연노랑) */
+*{box-sizing:border-box;}
 
-    --text:#1A1A1A;       /* 본문 텍스트 */
-    --muted:rgba(26,26,26,0.62);
+body{
+  margin:0;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
 
-    --line:rgba(0,0,0,0.10);
-    --line2:rgba(0,0,0,0.14);
+/* ===== 헤더 ===== */
+header{
+  background:var(--yellow);
+  border-bottom:4px solid var(--red);
+}
 
-    --chip-bg:rgba(255,210,0,0.16);
-    --chip-line:rgba(212,5,17,0.18);
+.header-wrap{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
 
-    --radius-lg:18px;
-    --radius-md:16px;
-    --shadow:0 18px 45px rgba(0,0,0,0.12);
-  }
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
 
-  *{ box-sizing:border-box; }
-  body{
-    margin:0;
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(1100px 700px at 20% -10%, rgba(255,210,0,0.35), transparent 60%),
-      radial-gradient(900px 650px at 92% 0%, rgba(212,5,17,0.12), transparent 55%),
-      linear-gradient(180deg, var(--bg0), var(--bg1));
-  }
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
 
-  .wrap{ max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
+.logo img{ height:42px; }
 
-  /* ===== Header (DHL 라이트 톤) ===== */
-  header{
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow:hidden;
-    background: var(--surface);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.10);
-  }
-  .header-inner{
-    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-    padding: 14px 16px;
-    position:relative;
-  }
-  .header-inner:after{
-    content:"";
-    position:absolute;
-    left:0; right:0; bottom:0;
-    height:4px;
-    background: linear-gradient(90deg, var(--dhl-yellow), var(--dhl-red));
-    opacity: 0.95;
-  }
+.logo h1{
+  margin:0;
+  font-size:20px;
+  font-weight:700;
+}
 
-  .brand{ display:flex; align-items:center; gap:14px; }
-  .brandLogoBox{
-    background: var(--dhl-yellow);
-    border-radius: 12px;
-    padding: 8px 10px;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow: 0 10px 22px rgba(255,210,0,0.25);
-    border: 1px solid rgba(0,0,0,0.12);
-  }
-  .brand img{ height: 32px; width:auto; display:block; }
+.contact{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
 
-  .brandTitle{ margin:0; font-size: 20px; font-weight: 900; letter-spacing:-0.2px; }
-  .brandSub{ margin:6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.contact a{
+  background:var(--red);
+  color:white;
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:6px;
+  font-size:14px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
 
-  .cta{ display:flex; gap:10px; flex-wrap:wrap; }
-  .btn{
-    border:1px solid var(--line2);
-    background: rgba(0,0,0,0.03);
-    color: var(--text);
-    padding: 10px 14px;
-    border-radius: 14px;
-    text-decoration:none;
-    display:inline-flex; align-items:center; gap:8px;
-    font-weight: 900;
-    font-size: 14px;
-    cursor:pointer;
-  }
-  .btn.phone{
-    border-color: rgba(212,5,17,0.35);
-    background: rgba(212,5,17,0.10);
-  }
-  .btn.kakao{
-    border-color: rgba(255,210,0,0.60);
-    background: rgba(255,210,0,0.22);
-  }
-  .btn:hover{ background: rgba(0,0,0,0.06); }
+.contact a:hover{ opacity:0.9; }
 
-  /* ===== Tabs (라이트 + DHL 포인트) ===== */
-  .tabs{
-    margin-top: 14px;
-    display:flex; gap:10px; flex-wrap:wrap;
-    align-items:center;
-  }
-  .tab{
-    border:1px solid rgba(0,0,0,0.14);
-    background: rgba(255,255,255,0.75);
-    color: rgba(0,0,0,0.68);
-    padding: 10px 14px;
-    border-radius: 999px;
-    cursor:pointer;
-    user-select:none;
-    font-weight: 900;
-    font-size: 13px;
-  }
-  .tab[aria-selected="true"]{
-    color: var(--text);
-    border-color: rgba(212,5,17,0.35);
-    background: linear-gradient(180deg, rgba(255,210,0,0.35), rgba(255,255,255,0.92));
-    box-shadow: 0 0 0 2px rgba(255,210,0,0.18) inset;
-  }
+/* 카카오 버튼(색감은 기존 팔레트 내에서만) */
+.contact a.kakao{
+  background:white;
+  color:var(--red);
+  border:1px solid var(--red);
+}
 
-  /* ===== Panel (구성 유지, 색만 변경) ===== */
-  .panel{
-    margin-top: 14px;
-    border:1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow:hidden;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
+/* ===== 메인 ===== */
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 20px 60px;
+}
 
-  .hero{
-    display:grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap:0;
-  }
+/* ===== 탭 ===== */
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
 
-  .heroText{
-    padding: 22px;
-    background:
-      radial-gradient(900px 420px at 12% 0%, rgba(255,210,0,0.25), transparent 60%),
-      linear-gradient(180deg, rgba(255,255,255,1), rgba(255,253,244,1));
-    border-right: 1px solid var(--line);
-  }
+.tab{
+  border:1px solid var(--red);
+  background:white;
+  color:var(--red);
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:14px;
+}
 
-  .heroTitle{
-    margin:0 0 8px;
-    font-size: 24px;
-    letter-spacing:-0.3px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-weight: 1000;
-  }
-  .accentPill{
-    width: 10px; height: 22px; border-radius: 8px;
-    background: linear-gradient(180deg, var(--dhl-red), var(--dhl-yellow));
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.10) inset;
-  }
-  .heroDesc{ margin:0; color: var(--muted); line-height:1.6; font-weight:700; }
+.tab.active{
+  background:var(--red);
+  color:white;
+}
 
-  .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
-  .chip{
-    font-size: 12px;
-    padding: 7px 10px;
-    border-radius: 999px;
-    border:1px solid var(--chip-line);
-    background: var(--chip-bg);
-    color: var(--text);
-    font-weight:800;
-    white-space:nowrap;
-  }
+/* ===== 패널 ===== */
+.panel{
+  border:1px solid #ddd;
+  border-radius:10px;
+  overflow:hidden;
+  background:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
 
-  .heroImg{
-    min-height: 220px;
-    display:flex; align-items:center; justify-content:center;
-    color: rgba(0,0,0,0.45);
-    font-weight: 900;
-    background:
-      radial-gradient(560px 360px at 75% 18%, rgba(255,210,0,0.30), transparent 60%),
-      radial-gradient(560px 360px at 25% 85%, rgba(212,5,17,0.10), transparent 55%),
-      rgba(255,255,255,0.95);
-    position:relative;
-  }
-  .heroImg:after{
-    content:"";
-    position:absolute; left:0; right:0; bottom:0;
-    height:3px;
-    background: linear-gradient(90deg, rgba(255,210,0,0.85), rgba(212,5,17,0.85));
-    opacity:0.65;
-  }
+.hero{
+  background:linear-gradient(90deg,var(--yellow),#ffe77a);
+  padding:20px;
+}
 
-  .grid{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    padding: 16px 22px 22px;
-    background: linear-gradient(180deg, rgba(255,246,204,0.55), rgba(255,255,255,1));
-    border-top: 1px solid var(--line);
-  }
+.hero h2{ margin:0; font-size:22px; }
+.hero p{ margin:6px 0 0; color:#333; }
 
-  .card{
-    border:1px solid var(--line);
-    background: rgba(255,255,255,0.92);
-    border-radius: var(--radius-md);
-    padding: 14px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-  }
-  .label{ font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight:900; }
-  .value{ font-size: 14px; line-height:1.5; color: var(--text); font-weight: 900; }
+/* ✅ 이미지 + 정보(3카드) 2열 배치 */
+.content{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:15px;
+  padding:20px;
+}
 
-  .footerNote{
-    padding: 14px 22px 18px;
-    border-top: 1px solid var(--line);
-    background:
-      linear-gradient(90deg, rgba(255,210,0,0.20), rgba(212,5,17,0.06)),
-      rgba(255,255,255,0.95);
-    color: rgba(0,0,0,0.70);
-    line-height:1.6;
-    font-weight:800;
-  }
-  .footerNote b{ color: var(--text); }
+/* 이미지 영역 */
+.photo{
+  border:1px solid #eee;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fafafa;
+  min-height:240px;
 
-  @media (max-width: 860px){
-    .hero{ grid-template-columns: 1fr; }
-    .heroText{ border-right:none; border-bottom: 1px solid var(--line); }
-    .grid{ grid-template-columns: 1fr; }
-  }
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* 이미지가 없을 때 표시 */
+.placeholder{
+  color:var(--gray);
+  font-size:14px;
+  font-weight:600;
+  text-align:center;
+  padding:20px;
+}
+
+/* 정보 카드 (3개) */
+.info{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:15px;
+}
+
+.card{
+  border:1px solid #eee;
+  border-radius:8px;
+  padding:14px;
+  background:#fff;
+}
+
+.label{
+  font-size:12px;
+  color:var(--gray);
+  margin-bottom:6px;
+}
+
+.value{
+  font-size:14px;
+}
+
+.note{
+  background:#fafafa;
+  padding:15px 20px;
+  border-top:1px solid #eee;
+  font-size:14px;
+}
+
+@media(max-width:800px){
+  .content{ grid-template-columns:1fr; }
+  .photo{ min-height:200px; }
+}
 </style>
-
- 
 </head>
 
 <body>
-  <div class="wrap">
-    <header>
-      <div class="header-inner">
-        <div class="brand">
-          <div class="brandLogoBox">
-            <img src="logo.png" alt="DHL 로고">
-          </div>
-          <div>
-            <h1 class="brandTitle">창고 소개</h1>
-            <p class="brandSub">5개 지점별 위치·규격·특징을 탭으로 확인하고 빠르게 문의하세요.</p>
-          </div>
+
+<header>
+  <div class="header-wrap">
+    <div class="logo">
+      <img src="logo.png" alt="로고">
+      <h1>물류 창고 안내</h1>
+    </div>
+
+    <div class="contact">
+      <a href="tel:01000000000">📞 문의하기</a>
+      <!-- 카카오 채널 주소로 바꾸면 됨 -->
+      <a class="kakao" href="https://pf.kakao.com/" target="_blank" rel="noopener">💬 카카오 문의</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="panel" id="panel"></div>
+</main>
+
+<script>
+const warehouses = [
+  {
+    name:"서초 창고",
+    desc:"도심 접근 최적 / 소형 물류",
+    address:"서울 서초구 ○○로 123",
+    size:"120평",
+    access:"1톤 차량 가능",
+    note:"이커머스 당일 출고에 적합",
+    image:"" // 없으면 빈 값
+  },
+  {
+    name:"김포 창고",
+    desc:"대형 물량 / 저온 가능",
+    address:"경기 김포시 ○○로 45",
+    size:"300평",
+    access:"5톤 진입 가능",
+    note:"B2B 대량 납품용",
+    image:""
+  },
+  {
+    name:"인천항 창고",
+    desc:"수출입 전용",
+    address:"인천 중구 ○○항로",
+    size:"250평",
+    access:"컨테이너 가능",
+    note:"포워딩 연계",
+    image:""
+  },
+  {
+    name:"이천 창고",
+    desc:"중부권 허브",
+    address:"경기 이천시 ○○로",
+    size:"400평",
+    access:"대형 주차장",
+    note:"전국 배송 거점",
+    image:""
+  },
+  {
+    name:"평택 창고",
+    desc:"공단 물류 특화",
+    address:"경기 평택시 ○○산단",
+    size:"500평",
+    access:"대형 화물차",
+    note:"대량 출고 전문",
+    image:""
+  }
+];
+
+const tabs = document.getElementById("tabs");
+const panel = document.getElementById("panel");
+
+function renderTabs(active){
+  tabs.innerHTML="";
+  warehouses.forEach((w,i)=>{
+    const btn=document.createElement("button");
+    btn.className="tab" + (i===active ? " active" : "");
+    btn.textContent=w.name;
+    btn.onclick=()=>load(i);
+    tabs.appendChild(btn);
+  });
+}
+
+function renderPanel(w){
+  // ✅ 이미지가 없으면 항상 "이미지 / 사진 영역" 표시
+  const imgHtml = (w.image && w.image.trim() !== "")
+    ? `<img src="${w.image}" alt="${w.name} 사진"
+        onerror="this.remove(); this.parentElement.innerHTML='<div class=\\'placeholder\\'>이미지 / 사진 영역</div>';">`
+    : `<div class="placeholder">이미지 / 사진 영역</div>`;
+
+  panel.innerHTML=`
+    <div class="hero">
+      <h2>${w.name}</h2>
+      <p>${w.desc}</p>
+    </div>
+
+    <div class="content">
+      <div class="photo">
+        ${imgHtml}
+      </div>
+
+      <div class="info">
+        <div class="card">
+          <div class="label">주소</div>
+          <div class="value">${w.address}</div>
         </div>
 
-        <div class="cta">
-          <a class="btn phone" href="tel:010-0000-0000">📞 전화 문의</a>
-          <a class="btn kakao" href="#" onclick="alert('카카오 채널 링크로 교체하세요!')">💬 카카오 문의</a>
+        <div class="card">
+          <div class="label">면적</div>
+          <div class="value">${w.size}</div>
+        </div>
+
+        <div class="card">
+          <div class="label">차량 접근</div>
+          <div class="value">${w.access}</div>
         </div>
       </div>
-    </header>
+    </div>
 
-    <nav class="tabs" role="tablist" aria-label="창고 지점 선택"></nav>
-    <section class="panel" id="panel" aria-live="polite"></section>
-  </div>
+    <div class="note">
+      <b>추천:</b> ${w.note}
+    </div>
+  `;
+}
 
-  <script>
-    // ✅ 섹션 구성(네가 고른 구조) 그대로: 제목/설명/칩 + 이미지 + 주소/규격/접근 + 추천
-    const warehouses = [
-      {
-        id: "w1",
-        name: "창고 1 (서초)",
-        tagline: "도심 접근성 + 소형 보관 최적",
-        address: "서울 서초구 ○○로 123",
-        size: "약 120평 / 400㎡",
-        access: "주요 간선도로 5분, 1톤/탑차 진입 가능",
-        features: ["24시간 출입", "CCTV", "상하차 공간", "소형/단기 가능"],
-        note: "도심권 소형 재고 보관, 이커머스 당일 출고 거점으로 추천.",
-        imagePlaceholder: "이미지/사진 영역"
-      },
-      {
-        id: "w2",
-        name: "창고 2 (김포)",
-        tagline: "대형 물량 + 저온/상온 옵션",
-        address: "경기 김포시 ○○산업로 45",
-        size: "약 300평 / 990㎡",
-        access: "IC 10분, 5톤 트럭 진입 가능",
-        features: ["상온/저온", "피킹 지원", "지게차", "랙 보관"],
-        note: "B2B 납품 물량, 시즌성 재고 보관에 적합.",
-        imagePlaceholder: "이미지/사진 영역"
-      },
-      {
-        id: "w3",
-        name: "창고 3 (인천항)",
-        tagline: "수출입 물류 연계 최적",
-        address: "인천 중구 ○○항로 9",
-        size: "약 250평 / 825㎡",
-        access: "항만/컨테이너 이동 용이",
-        features: ["컨테이너 상하차", "검수 공간", "보세 연계(가능 시)", "대형 차량"],
-        note: "수출입/포워딩 연계 고객에게 유리한 입지.",
-        imagePlaceholder: "이미지/사진 영역"
-      },
-      {
-        id: "w4",
-        name: "창고 4 (이천)",
-        tagline: "중부권 허브 + 넓은 주차",
-        address: "경기 이천시 ○○로 77",
-        size: "약 400평 / 1,320㎡",
-        access: "중부고속도로 접근 우수",
-        features: ["대형 주차", "높은 층고", "팔레트 보관", "장기 계약"],
-        note: "전국 배송 허브로 쓰기 좋은 스테디셀러 지점.",
-        imagePlaceholder: "이미지/사진 영역"
-      },
-      {
-        id: "w5",
-        name: "창고 5 (평택)",
-        tagline: "공단 인접 + 대량 출고",
-        address: "경기 평택시 ○○산단로 101",
-        size: "약 500평 / 1,650㎡",
-        access: "항만/공단 15분, 대형 화물차 OK",
-        features: ["대량 출고", "상하차 도크", "분류 작업", "보안 강화"],
-        note: "공단 납품/대량 출고가 잦은 업체에 적합.",
-        imagePlaceholder: "이미지/사진 영역"
-      }
-    ];
+function load(i){
+  renderTabs(i);
+  renderPanel(warehouses[i]);
+}
 
-    const tabsEl = document.querySelector(".tabs");
-    const panelEl = document.getElementById("panel");
+load(0);
+</script>
 
-    function renderTabs(activeId){
-      tabsEl.innerHTML = "";
-      warehouses.forEach((w) => {
-        const btn = document.createElement("button");
-        btn.className = "tab";
-        btn.type = "button";
-        btn.role = "tab";
-        btn.id = `tab-${w.id}`;
-        btn.setAttribute("aria-controls", `panel-${w.id}`);
-        btn.setAttribute("aria-selected", String(w.id === activeId));
-        btn.textContent = w.name;
-        btn.addEventListener("click", () => setActive(w.id));
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    function renderPanel(w){
-      panelEl.innerHTML = `
-        <div class="hero" role="tabpanel" id="panel-${w.id}" aria-labelledby="tab-${w.id}">
-          <div class="heroText">
-            <h2 class="heroTitle"><span class="accentPill" aria-hidden="true"></span>${w.name}</h2>
-            <p class="heroDesc">${w.tagline}</p>
-            <div class="chips">
-              ${w.features.map(f => `<span class="chip">${f}</span>`).join("")}
-            </div>
-          </div>
-          <div class="heroImg">${w.imagePlaceholder}</div>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <div class="label">주소</div>
-            <div class="value">${w.address}</div>
-          </div>
-          <div class="card">
-            <div class="label">규격</div>
-            <div class="value">${w.size}</div>
-          </div>
-          <div class="card">
-            <div class="label">접근/차량</div>
-            <div class="value">${w.access}</div>
-          </div>
-        </div>
-
-        <div class="footerNote">
-          <b>추천 포인트:</b> ${w.note}
-        </div>
-      `;
-    }
-
-    function setActive(id){
-      const w = warehouses.find(x => x.id === id) || warehouses[0];
-      renderTabs(w.id);
-      renderPanel(w);
-      history.replaceState(null, "", `#${w.id}`);
-    }
-
-    const initialId = (location.hash || "").replace("#","") || warehouses[0].id;
-    setActive(initialId);
-  </script>
 </body>
-
 </html>
